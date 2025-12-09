@@ -1,0 +1,23 @@
+{
+  "name": "capybara-chill-zone",
+  "version": "1.0.0",
+  "description": "A relaxing web page that cycles through a large collection of random capybara pictures.",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "capybara",
+    "chill",
+    "relax",
+    "animal",
+    "fun"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "YOUR_GIT_REPOSITORY_URL_HERE"
+  }
+}
