@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capycapy</title>
+    <meta name="description" content="An endless feed of openly licensed capybara photos.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="masthead">
+        <h1>Capycapy</h1>
+        <p>An endless feed of openly licensed capybara photos. Keep scrolling.</p>
+        <nav><a href="/v1/openapi.json">API spec</a> · <a href="https://github.com/pwylladune/capycapy">Source</a></nav>
+    </header>
+
+    <main id="feed" aria-live="polite"></main>
+    <p id="status" class="status">Loading capybaras…</p>
+    <div id="sentinel" aria-hidden="true"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
