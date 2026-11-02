@@ -1,0 +1,7 @@
+# Capybaras to leave out of data/capybaras.json, one id per line.
+# Use this for photos that are not of a capybara, are distressing, or have a
+# license problem. Add a short reason after "#".
+#
+# inat-123456789  # photo shows a different animal
+wm-181882381  # Black Vulture; capybara not the subject
+wm-1548177    # habitat map, not a photo
