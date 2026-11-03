@@ -2,6 +2,8 @@
 
 An open-source API that serves an endless feed of openly licensed capybara photos.
 
+Live: **https://capycapy-4e0z.netlify.app** (demo feed) · [API spec](https://capycapy-4e0z.netlify.app/v1/openapi.json)
+
 - **2,200+ photos** from [iNaturalist](https://www.inaturalist.org) (research-grade observations) and [Wikimedia Commons](https://commons.wikimedia.org).
 - **Only reusable licenses**: CC0, public domain, CC BY and CC BY-SA. No NC or ND images.
 - **Every photo carries its attribution**, source page and license.
@@ -21,31 +23,31 @@ Base path: `/v1`. Full spec: [`/v1/openapi.json`](src/openapi.ts) (OpenAPI 3.1).
 | `cursor` | Continue a feed, using `nextCursor` from the previous page. Can't be combined with `seed`. |
 
 ```bash
-curl 'https://<your-site>/v1/capybaras?limit=2&seed=chill'
+curl 'https://capycapy-4e0z.netlify.app/v1/capybaras?limit=1&seed=chill'
 ```
 
 ```json
 {
   "data": [
     {
-      "id": "inat-100071526",
+      "id": "inat-423061214",
       "source": "inaturalist",
-      "sourceUrl": "https://www.inaturalist.org/photos/100071526",
-      "author": "Noelia",
-      "attribution": "(c) Noelia, some rights reserved (CC BY)",
+      "sourceUrl": "https://www.inaturalist.org/photos/423061214",
+      "author": "Gabriel Jovêncio Ribeiro",
+      "attribution": "(c) Gabriel Jovêncio Ribeiro, some rights reserved (CC BY)",
       "license": { "code": "CC-BY-4.0", "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
       "width": 2048,
       "height": 1536,
       "images": {
-        "small": "https://inaturalist-open-data.s3.amazonaws.com/photos/100071526/small.jpeg",
+        "small": "https://inaturalist-open-data.s3.amazonaws.com/photos/423061214/small.jpeg",
         "medium": "…/medium.jpeg",
         "large": "…/large.jpeg",
         "original": "…/original.jpeg"
       }
     }
   ],
-  "nextCursor": "MToyOmNoaWxs",
-  "links": { "next": "/v1/capybaras?cursor=MToyOmNoaWxs&limit=2" }
+  "nextCursor": "MToxOmNoaWxs",
+  "links": { "next": "/v1/capybaras?cursor=MToxOmNoaWxs&limit=1" }
 }
 ```
 
