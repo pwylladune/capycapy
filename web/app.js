@@ -64,6 +64,9 @@ async function loadMore() {
     if (sentinel.getBoundingClientRect().top < window.innerHeight * 2 && !statusEl.textContent) loadMore();
 }
 
+// First page right away; the observer only drives the pages after it.
+loadMore();
+
 new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) loadMore();
 }, { rootMargin: "1200px 0px" }).observe(sentinel);
