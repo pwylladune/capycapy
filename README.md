@@ -1,4 +1,4 @@
-# Capycapy
+# capycapy
 
 An open-source API that serves an endless feed of openly licensed capybara photos.
 

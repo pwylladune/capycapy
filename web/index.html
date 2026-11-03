@@ -3,21 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capycapy</title>
-    <meta name="description" content="An endless feed of openly licensed capybara photos.">
+    <title>capycapy</title>
+    <meta name="description" content="One openly licensed capybara photo at a time, from the capycapy API.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..500,100&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page">
     <header class="masthead">
-        <h1>Capycapy</h1>
-        <p>An endless feed of openly licensed capybara photos. Keep scrolling.</p>
-        <nav><a href="/v1/openapi.json">API spec</a> · <a href="https://github.com/pwylladune/capycapy">Source</a></nav>
+        <h1 class="wordmark">capycapy</h1>
+        <p class="tagline">One capybara at a time, unhurried. Every photo is openly licensed and credited to the person who took it.</p>
     </header>
 
-    <main id="feed" aria-live="polite"></main>
-    <p id="status" class="status">Loading capybaras…</p>
-    <div id="sentinel" aria-hidden="true"></div>
+    <main>
+        <section class="stage" id="stage" aria-roledescription="carousel" aria-label="Capybara photos">
+            <div class="frame" id="frame" role="group" aria-roledescription="slide" aria-label="Photo 1">
+                <p class="frame-msg" id="frameMsg" role="status">Finding a capybara</p>
+            </div>
+            <p class="credit" id="credit"></p>
+            <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+            <div class="visually-hidden" id="live" aria-live="polite" aria-atomic="true"></div>
+            <p class="hint" id="hint" hidden>For an edge-to-edge view, add capycapy to your Home Screen</p>
+        </section>
 
-    <script type="module" src="app.js"></script>
+        <div class="controls" id="controls">
+                <div class="transport">
+                    <button class="btn" id="prev" type="button" aria-label="Previous capybara" aria-keyshortcuts="ArrowLeft" aria-disabled="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="btn btn-play" id="play" type="button" aria-label="Pause" aria-keyshortcuts="Space">
+                        <svg class="filled" id="iconPause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                        <svg class="filled" id="iconPlay" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z"/></svg>
+                    </button>
+                    <button class="btn" id="next" type="button" aria-label="Next capybara" aria-keyshortcuts="ArrowRight">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                    <span class="countdown" id="countdown" aria-hidden="true">Next in 5s</span>
+                </div>
+
+                <div class="settings">
+                    <fieldset class="interval">
+                        <legend>New one every</legend>
+                        <div class="segments">
+                            <label><input type="radio" name="interval" value="3" aria-label="3 seconds"><span>3s</span></label>
+                            <label><input type="radio" name="interval" value="5" aria-label="5 seconds" checked><span>5s</span></label>
+                            <label><input type="radio" name="interval" value="10" aria-label="10 seconds"><span>10s</span></label>
+                            <label><input type="radio" name="interval" value="30" aria-label="30 seconds"><span>30s</span></label>
+                        </div>
+                    </fieldset>
+                    <button class="btn btn-fs" id="fs" type="button" aria-label="Full screen" aria-keyshortcuts="F">
+                        <svg id="iconMax" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                        <svg id="iconMin" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+                        <span class="label" id="fsLabel">Full screen</span>
+                    </button>
+                </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Photos come from iNaturalist and Wikimedia Commons, each under its own open license. This page runs on the capycapy API.</p>
+        <div class="keys" aria-hidden="true"><span><kbd>Space</kbd> pause</span><span><kbd>←</kbd> <kbd>→</kbd> browse</span><span><kbd>F</kbd> full screen</span></div>
+        <nav aria-label="Project links"><a href="/v1/openapi.json">API spec</a><a href="https://github.com/pwylladune/capycapy">Source on GitHub</a></nav>
+    </footer>
+</div>
+<script type="module" src="app.js"></script>
 </body>
 </html>
