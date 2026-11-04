@@ -4,7 +4,7 @@ An open-source API that serves an endless feed of openly licensed capybara photo
 
 Live: **https://capycapy-4e0z.netlify.app** (demo feed) · [API spec](https://capycapy-4e0z.netlify.app/v1/openapi.json)
 
-- **2,200+ photos** from [iNaturalist](https://www.inaturalist.org) (research-grade observations) and [Wikimedia Commons](https://commons.wikimedia.org).
+- **1,800+ photos** from [iNaturalist](https://www.inaturalist.org) (research-grade observations) and [Wikimedia Commons](https://commons.wikimedia.org).
 - **Only reusable licenses**: CC0, public domain, CC BY and CC BY-SA. No NC or ND images.
 - **Every photo carries its attribution**, source page and license.
 - **Endless**: follow `nextCursor` forever. The collection is reshuffled on every lap.
@@ -30,16 +30,16 @@ curl 'https://capycapy-4e0z.netlify.app/v1/capybaras?limit=1&seed=chill'
 {
   "data": [
     {
-      "id": "inat-423061214",
+      "id": "inat-442661970",
       "source": "inaturalist",
-      "sourceUrl": "https://www.inaturalist.org/photos/423061214",
-      "author": "Gabriel Jovêncio Ribeiro",
-      "attribution": "(c) Gabriel Jovêncio Ribeiro, some rights reserved (CC BY)",
+      "sourceUrl": "https://www.inaturalist.org/photos/442661970",
+      "author": "Ña Bárbara",
+      "attribution": "(c) Ña Bárbara, some rights reserved (CC BY)",
       "license": { "code": "CC-BY-4.0", "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
       "width": 2048,
-      "height": 1536,
+      "height": 1537,
       "images": {
-        "small": "https://inaturalist-open-data.s3.amazonaws.com/photos/423061214/small.jpeg",
+        "small": "https://inaturalist-open-data.s3.amazonaws.com/photos/442661970/small.jpeg",
         "medium": "…/medium.jpeg",
         "large": "…/large.jpeg",
         "original": "…/original.jpeg"
@@ -59,7 +59,7 @@ One capybara by `id`. Returns 404 if it doesn't exist.
 
 ### `GET /v1/health`
 
-`{ "status": "ok", "count": 2202, "generatedAt": "…" }`
+`{ "status": "ok", "count": 1851, "generatedAt": "…" }`
 
 ### Errors
 
@@ -92,18 +92,22 @@ Deploy by connecting the repository to Netlify; `netlify.toml` has the settings.
 
 ## The photo collection
 
-`data/capybaras.json` is generated, not hand-edited:
+`data/capybaras.json` is generated, not hand-edited. Building it takes two steps:
 
 ```bash
-npm run build:manifest
+npm run build:manifest           # 1. fetch candidates into data/candidates.json, then filter
+npm run review:photos            # 2. vision review of new candidates into data/review.json
+npm run build:manifest -- --offline   # 3. re-filter with the new verdicts
 ```
 
-[`scripts/build-manifest.ts`](scripts/build-manifest.ts) collects the following:
+[`scripts/build-manifest.ts`](scripts/build-manifest.ts) collects candidates from these sources:
 
 - **iNaturalist**: the lead photo of each research-grade *Hydrochoerus* observation. It skips observations annotated as dead or as scat, tracks or bones.
 - **Wikimedia Commons**: JPEGs in [Category:Hydrochoerus hydrochaeris](https://commons.wikimedia.org/wiki/Category:Hydrochoerus_hydrochaeris), except range maps, tracks and similar.
 
-To remove a photo (wrong animal, distressing, license problem), add its id to [`data/exclude.txt`](data/exclude.txt) with a reason, then rebuild.
+iNaturalist accepts scat, footprints, carcasses and habitat shots as evidence of a species, and most of them aren't annotated. So **only photos that a vision review judged to show a live capybara ship**. [`scripts/review-photos.ts`](scripts/review-photos.ts) asks a local [Ollama](https://ollama.com) vision model (`qwen2.5vl:7b` by default; set `REVIEW_MODEL` to change it) and caches each verdict in [`data/review.json`](data/review.json). Unreviewed photos are left out, and a test enforces this.
+
+To remove a photo the review missed (wrong animal, distressing, license problem), add its id to [`data/exclude.txt`](data/exclude.txt) with a reason, then run `npm run build:manifest -- --offline`.
 
 ## License
 

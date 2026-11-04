@@ -6,13 +6,21 @@
  * CC0, public domain, CC BY and CC BY-SA. Every entry carries the attribution
  * its license requires.
  *
- * Usage: node scripts/build-manifest.ts
+ * Two stages:
+ *   1. Fetch every candidate into data/candidates.json.
+ *   2. Ship only candidates that the vision review (scripts/review-photos.ts,
+ *      data/review.json) judged to show a live capybara. Unreviewed photos never ship.
+ *
+ * Usage: node scripts/build-manifest.ts            # fetch, then filter
+ *        node scripts/build-manifest.ts --offline  # re-filter the existing candidates
  */
 import { readFile, writeFile } from "node:fs/promises";
 import type { Capybara, License, Manifest } from "../src/types.ts";
 
 const USER_AGENT = "capycapy-manifest/1.0 (https://github.com/pwylladune/capycapy)";
 const OUT = new URL("../data/capybaras.json", import.meta.url);
+const CANDIDATES = new URL("../data/candidates.json", import.meta.url);
+const REVIEW = new URL("../data/review.json", import.meta.url);
 const EXCLUDE = new URL("../data/exclude.txt", import.meta.url);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -174,6 +182,18 @@ async function fromWikimedia(): Promise<Capybara[]> {
   return [...byPage.values()];
 }
 
+const byId = (a: Capybara, b: Capybara) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+let candidates: Capybara[];
+if (process.argv.includes("--offline")) {
+  candidates = (JSON.parse(await readFile(CANDIDATES, "utf8")) as Manifest).capybaras;
+} else {
+  // Sorted by id so diffs are reviewable and feed order is stable.
+  candidates = [...(await fromINaturalist()), ...(await fromWikimedia())].sort(byId);
+  const out: Manifest = { generatedAt: new Date().toISOString(), count: candidates.length, capybaras: candidates };
+  await writeFile(CANDIDATES, JSON.stringify(out, null, 0) + "\n");
+}
+
 // data/exclude.txt: one id per line, "#" starts a comment. For removals reported by people.
 const excluded = new Set(
   (await readFile(EXCLUDE, "utf8").catch(() => ""))
@@ -181,9 +201,11 @@ const excluded = new Set(
     .map((line) => line.replace(/#.*/, "").trim())
     .filter(Boolean),
 );
-const capybaras = [...(await fromINaturalist()), ...(await fromWikimedia())].filter((c) => !excluded.has(c.id));
-// Sorted by id so the manifest diff is reviewable and feed order is stable.
-capybaras.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+const review: Record<string, { keep: boolean }> = JSON.parse(await readFile(REVIEW, "utf8").catch(() => "{}"));
+const unreviewed = candidates.filter((c) => !review[c.id]).length;
+const capybaras = candidates.filter((c) => !excluded.has(c.id) && review[c.id]?.keep === true);
+
 const manifest: Manifest = { generatedAt: new Date().toISOString(), count: capybaras.length, capybaras };
 await writeFile(OUT, JSON.stringify(manifest, null, 0) + "\n");
-console.log(`wrote ${capybaras.length} capybaras to ${OUT.pathname}`);
+console.log(`wrote ${capybaras.length} of ${candidates.length} candidates to ${OUT.pathname}`);
+if (unreviewed) console.log(`${unreviewed} candidates are unreviewed and were left out; run node scripts/review-photos.ts`);
