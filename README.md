@@ -2,7 +2,7 @@
 
 An open-source API that serves an endless feed of openly licensed capybara photos.
 
-Live: **https://capycapy-4e0z.netlify.app** (demo feed) · [API spec](https://capycapy-4e0z.netlify.app/v1/openapi.json)
+Live: **https://capycapy.mike-roland.com** (demo feed) · [API spec](https://capycapy.mike-roland.com/v1/openapi.json)
 
 - **1,800+ photos** from [iNaturalist](https://www.inaturalist.org) (research-grade observations) and [Wikimedia Commons](https://commons.wikimedia.org).
 - **Only reusable licenses**: CC0, public domain, CC BY and CC BY-SA. No NC or ND images.
@@ -23,7 +23,7 @@ Base path: `/v1`. Full spec: [`/v1/openapi.json`](src/openapi.ts) (OpenAPI 3.1).
 | `cursor` | Continue a feed, using `nextCursor` from the previous page. Can't be combined with `seed`. |
 
 ```bash
-curl 'https://capycapy-4e0z.netlify.app/v1/capybaras?limit=1&seed=chill'
+curl 'https://capycapy.mike-roland.com/v1/capybaras?limit=1&seed=chill'
 ```
 
 ```json
