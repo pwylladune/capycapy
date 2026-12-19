@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "capycapy",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/v1/*"]
+  },
+  "routes": [{ "pattern": "capycapy.mike-roland.com", "custom_domain": true }]
+}
