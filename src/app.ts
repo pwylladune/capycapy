@@ -22,6 +22,11 @@ export function createApp(manifest: Manifest) {
   const byId = new Map(items.map((c) => [c.id, c]));
 
   const app = new Hono().basePath("/v1");
+  // Netlify added this to function responses implicitly; Workers does not.
+  app.use("*", async (c, next) => {
+    await next();
+    c.header("X-Content-Type-Options", "nosniff");
+  });
   app.use("*", cors({ origin: "*", allowMethods: ["GET", "OPTIONS"], exposeHeaders: ["Link"] }));
 
   app.get("/capybaras", (c) => {
